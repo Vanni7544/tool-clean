@@ -2,34 +2,51 @@
 tool-clean — Runtime Context Factory (Versione Base)
 
 IT:
-Questo modulo è responsabile della creazione del RuntimeContext.
-Non deduce il contesto.
-Non applica policy.
-Fornisce un punto unico e sostituibile per l'inizializzazione.
+Questo modulo crea il RuntimeContext leggendo un input dichiarativo esterno.
+L'input è opzionale e mai dedotto.
+In assenza di input valido, usa un default sicuro.
 
 EN:
-This module is responsible for creating the RuntimeContext.
-It does not infer context.
-It applies no policy.
-It provides a single, replaceable initialization point.
+This module creates the RuntimeContext by reading a declarative external input.
+The input is optional and never inferred.
+If no valid input is provided, a safe default is used.
 """
 
+import os
+
 from tool_clean.runtime.context import RuntimeContext, RuntimeMode
+
+
+_ENV_VAR_NAME = "TOOL_CLEAN_MODE"
 
 
 def create_runtime_context() -> RuntimeContext:
     """
     IT:
     Crea il contesto di esecuzione dichiarato.
-    Nella Versione Base utilizza un valore esplicito e statico.
-    In futuro potrà leggere input esterni senza modificare main.
+    Legge la variabile d'ambiente TOOL_CLEAN_MODE se presente.
+    Valori ammessi: 'client', 'server'.
+    Default sicuro: CLIENT.
 
     EN:
     Creates the declared runtime context.
-    In the Base Version it uses an explicit static value.
-    In the future it may read external input without changing main.
+    Reads the TOOL_CLEAN_MODE environment variable if present.
+    Allowed values: 'client', 'server'.
+    Safe default: CLIENT.
     """
 
-    # IT: Valore dichiarato di default (nessuna deduzione).
-    # EN: Declared default value (no inference).
+    raw_value = os.getenv(_ENV_VAR_NAME)
+
+    if raw_value is None:
+        # IT: Nessuna dichiarazione → default sicuro.
+        # EN: No declaration → safe default.
+        return RuntimeContext(mode=RuntimeMode.CLIENT)
+
+    value = raw_value.strip().lower()
+
+    if value == RuntimeMode.SERVER.value:
+        return RuntimeContext(mode=RuntimeMode.SERVER)
+
+    # IT: Qualsiasi valore non valido viene ignorato.
+    # EN: Any invalid value is ignored.
     return RuntimeContext(mode=RuntimeMode.CLIENT)
