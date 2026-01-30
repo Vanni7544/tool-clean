@@ -3,16 +3,18 @@ tool-clean — Entry point (Versione Base)
 
 IT:
 Punto di avvio esplicito del tool.
-Costruisce lo stato osservato senza applicare alcuna logica.
+Assembla lo stato osservato senza applicare alcuna logica.
 Mostra solo un messaggio informativo.
 
 EN:
 Explicit entry point of the tool.
-Builds the observed state without applying any logic.
+Assembles the observed state without applying any logic.
 Shows only an informational message.
 """
 
 from tool_clean.runtime.factory import create_runtime_context
+from tool_clean.profile.factory import create_user_profile
+from tool_clean.monitor.factory import create_monitor
 from tool_clean.state.observed_state import ObservedState
 
 
@@ -29,20 +31,16 @@ def main() -> None:
     No decisions are made.
     """
 
-    # IT: Creazione del contesto di esecuzione dichiarato.
-    # EN: Creation of the declared runtime context.
     runtime_context = create_runtime_context()
+    user_profile = create_user_profile()
+    monitor = create_monitor()
 
-    # IT: Costruzione dello stato osservato (profilo e monitor assenti).
-    # EN: Construction of the observed state (profile and monitor absent).
     observed_state = ObservedState(
         runtime=runtime_context,
-        profile=None,
-        monitor=None,
+        profile=user_profile,
+        monitor=monitor,
     )
 
-    # IT: Messaggio informativo minimale.
-    # EN: Minimal informational message.
     print(f"tool-clean attivo (modalità: {observed_state.runtime.mode.value})")
 
 
