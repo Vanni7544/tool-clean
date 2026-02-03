@@ -2,7 +2,7 @@
 # Scopo: creare un profilo dichiarativo per la parametrizzazione di un monitor
 # Purpose: create a declarative profile to parameterize a monitor
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from src.db import get_connection
 from src.audit import log_audit
@@ -30,7 +30,7 @@ def create_profile(
     if not settings_json or not settings_json.strip():
         raise ValueError("settings_json obbligatorio / settings_json required")
 
-    now = datetime.utcnow().isoformat()
+    now = datetime.now(timezone.utc).isoformat()
 
     conn = get_connection()
     cursor = conn.cursor()

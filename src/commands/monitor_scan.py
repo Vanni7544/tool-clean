@@ -2,7 +2,7 @@
 # Scopo: comando CLI "monitor scan" (read-only + persistenza osservativa)
 # Purpose: CLI command "monitor scan" (read-only + observational persistence)
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from src.db import get_connection
 from src.observed.monitor_mac import get_monitors_observed_state
@@ -25,7 +25,7 @@ def scan_monitors():
     No application.
     """
     observed_monitors = get_monitors_observed_state()
-    now = datetime.utcnow().isoformat()
+    now = datetime.now(timezone.utc).isoformat()
 
     conn = get_connection()
     cursor = conn.cursor()

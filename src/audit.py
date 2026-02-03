@@ -2,7 +2,7 @@
 # Scopo: scrittura centralizzata dell'audit osservativo
 # Purpose: centralized observational audit logging
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from src.db import get_connection
@@ -23,7 +23,7 @@ def log_audit(
     Nessun side-effect sul flusso applicativo.
     No side-effects on application flow.
     """
-    now = datetime.utcnow().isoformat()
+    now = datetime.now(timezone.utc).isoformat()
 
     conn = get_connection()
     cursor = conn.cursor()

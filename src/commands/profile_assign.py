@@ -2,7 +2,7 @@
 # Scopo: assegnare un profilo dichiarativo a un monitor
 # Purpose: assign a declarative profile to a monitor
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from src.db import get_connection
 from src.audit import log_audit
@@ -17,7 +17,7 @@ def assign_profile_to_monitor(profile_id: int, monitor_id: int) -> None:
     Dichiarazione di intenzione, non applicazione.
     Declaration of intent, not application.
     """
-    now = datetime.utcnow().isoformat()
+    now = datetime.now(timezone.utc).isoformat()
 
     conn = get_connection()
     cursor = conn.cursor()
