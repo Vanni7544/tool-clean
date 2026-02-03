@@ -2,8 +2,6 @@
 # Scopo: comando per assegnare una label umana a un monitor
 # Purpose: command to assign a human-readable label to a monitor
 
-from datetime import datetime
-
 from src.db import get_connection
 from src.audit import log_audit
 from src.audit_context import build_context
