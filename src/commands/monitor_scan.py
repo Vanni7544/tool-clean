@@ -8,6 +8,8 @@ from src.db import get_connection
 from src.observed.monitor_mac import get_monitors_observed_state
 from src.observed.monitor_normalizer import build_system_identifier
 from src.audit import log_audit
+from src.audit_context import build_context
+
 
 
 
@@ -55,7 +57,9 @@ def scan_monitors():
             log_audit(
                 level="INFO",
                 event="monitor_observed",
-                context_json=f'{{"system_identifier": "{system_identifier}"}}'
+                context_json=build_context({
+                    "system_identifier": system_identifier
+                })
             )
 
     conn.commit()
