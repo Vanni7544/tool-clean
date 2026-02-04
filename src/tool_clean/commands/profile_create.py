@@ -4,9 +4,9 @@
 
 from datetime import datetime, timezone
 
-from src.db import get_connection
-from src.audit import log_audit
-from src.audit_context import build_context
+from tool_clean.db import get_connection
+from tool_clean.audit import log_audit
+from tool_clean.audit_context import build_context
 
 
 def create_profile(

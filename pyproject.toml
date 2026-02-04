@@ -1,10 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "tool-clean"
 version = "0.1.0"
+description = "Declarative and observable monitor tooling"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Vanni Daghini", email = "support@vannidaghini.it" }
+]
 
-[tool.setuptools]
-package-dir = {"" = "src"}
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
+[project.scripts]
+tool-clean = "tool_clean.cli.main:main"
