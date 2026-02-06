@@ -6,6 +6,8 @@ import argparse
 import sys
 
 from tool_clean.cli.monitor import build_monitor_parser
+from tool_clean.cli.profile import build_profile_parser
+
 
 
 def main() -> None:
@@ -25,6 +27,10 @@ def main() -> None:
 
     # Namespace: monitor
     build_monitor_parser(subparsers)
+
+    # Namespace: profile
+    build_profile_parser(subparsers)
+
 
     args = parser.parse_args()
 
