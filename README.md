@@ -5,6 +5,15 @@ tool-clean è un tool CLI **osservativo e dichiarativo** per la gestione dei mon
 Non applica configurazioni, non automatizza decisioni e non modifica il sistema.  
 Serve a rendere **esplicite, persistenti e auditabili** le intenzioni d’uso.
 
+**Technology stack**
+
+- Python 3.10+
+- CLI-first tool (not a library)
+- Local execution, no network dependencies
+- SQLite for local persistence
+- Cross-platform (OS-specific observation logic isolated)
+
+
 ## Principi fondamentali
 
 - **Controllo umano totale**  
